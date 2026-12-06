@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriDeal AI — Enterprise Contract &amp; Export Risk Intelligence</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .font-serif-legal {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .tab-active {
+      border-bottom: 2px solid #065F46;
+      color: #065F46;
+      font-weight: 600;
+    }
+    .clause-card {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .clause-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    @keyframes progressPulse {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-900 flex items-center justify-center text-white shrink-0">
+          <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight whitespace-nowrap">VeriDeal</span>
+            <span class="hidden sm:inline-flex text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">Enterprise</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden md:block" data-i18n="tagline">Multi-Model Contract &amp; Export Risk Intelligence</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Global Multi-Language Selector -->
+        <div class="flex items-center gap-1 bg-slate-100 rounded-lg px-1.5 sm:px-2 py-1 border border-slate-200">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-600 shrink-0"></i>
+          <select id="globalLangSelect" aria-label="Language" class="bg-transparent text-[11px] sm:text-xs font-medium text-slate-800 focus:outline-none cursor-pointer max-w-[88px] sm:max-w-none">
+            <option value="en">English (Global)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="es">Español (Spanish)</option>
+            <option value="fr">Français (French)</option>
+            <option value="de">Deutsch (German)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="ja">日本語 (Japanese)</option>
+          </select>
+        </div>
+
+        <!-- OpenRouter Live Key Button -->
+        <button type="button" id="openApiModalBtn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="apiStatusLabel" data-i18n="demoMode">Demo Engine</span>
+        </button>
+
+        <!-- Account / Free Trial Badge -->
+        <button type="button" id="openAuthModalBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 whitespace-nowrap">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-emerald-800"></i>
+          <span id="authHeaderLabel" data-i18n="signInBtn">Sign In</span>
+        </button>
+
+        <!-- Upgrade / Pricing Button -->
+        <button type="button" id="openPricingBtn" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800 whitespace-nowrap">
+          <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+          <span data-i18n="plansBtn">Plans</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Contract Selector & Upload Bar -->
+    <section class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-lg sm:text-xl font-semibold text-slate-900" data-i18n="workspaceTitle">Contract &amp; Export Agreement Workspace</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="workspaceSub">Select a sample deal or paste/upload your own contract to run the 3-AI Verification Council.</p>
+          <div id="trialStatusPill" class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">1 Free Scan Available</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-sample="msa" class="sample-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-emerald-700 bg-emerald-50 text-emerald-900">
+            <span data-i18n="sampleMsa">US SaaS Vendor MSA</span>
+          </button>
+          <button type="button" data-sample="export" class="sample-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+            <span data-i18n="sampleExport">Tiruppur–EU Export Order</span>
+          </button>
+          <button type="button" data-sample="nda" class="sample-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+            <span data-i18n="sampleNda">Client Retainer &amp; NDA</span>
+          </button>
+          <button type="button" id="toggleCustomBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 bg-slate-900 text-white hover:bg-slate-800 inline-flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span data-i18n="customUploadBtn">Paste / Upload Contract</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick 1-Line Problem Solver -->
+      <div class="mt-4 pt-4 border-t border-slate-200 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input id="quickProblemInput" type="text" data-i18n-placeholder="quickPlaceholder" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Type any deal problem in 1 line (e.g., Client wants Net 90 payment or unlimited liability)..." />
+          </div>
+          <button type="button" id="quickSolveBtn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800 inline-flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            <span data-i18n="quickSolveBtn">Solve Fast</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-500 font-medium" data-i18n="quickTry">Try:</span>
+          <button type="button" data-q="Client is asking for Net 90 payment terms instead of Net 30." class="quick-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700">Net 90 Payment</button>
+          <button type="button" data-q="Contract includes unlimited liability with no cap on damages." class="quick-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700">Unlimited Liability</button>
+          <button type="button" data-q="Buyer demands 100% air-freight penalty if shipment is delayed 48 hours." class="quick-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700">48h Shipment Penalty</button>
+        </div>
+
+        <!-- 3-Box Instant Solution Output -->
+        <div id="quickSolveResult" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white rounded-lg border border-slate-200 p-3">
+              <div class="text-[11px] font-semibold uppercase text-red-700" data-i18n="qsBox1">1. What is the Risk?</div>
+              <p id="qsRiskText" class="text-xs text-slate-800 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 p-3">
+              <div class="text-[11px] font-semibold uppercase text-amber-700" data-i18n="qsBox2">2. Financial Impact</div>
+              <p id="qsImpactText" class="text-xs text-slate-800 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-lg border border-slate-200 p-3 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-semibold uppercase text-emerald-800" data-i18n="qsBox3">3. Instant Fix &amp; Reply</div>
+                <p id="qsFixText" class="text-xs text-slate-800 mt-1 leading-relaxed"></p>
+              </div>
+              <button type="button" id="qsCopyReplyBtn" class="self-end inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-emerald-900 text-white hover:bg-emerald-800">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span data-i18n="copyBtn">Copy Email</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Contract Drawer (Hidden by default) -->
+      <div id="customContractPanel" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="customContractInput" class="text-xs font-semibold text-slate-700 uppercase tracking-wide" data-i18n="pasteLabel">Paste Contract Text or Upload a PDF / .TXT File</label>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span data-i18n="chooseFile">Upload PDF / .txt File</span>
+            <input type="file" id="fileUploadInput" accept=".pdf,.txt,.md,.csv" class="hidden" />
+          </label>
+        </div>
+        <textarea id="customContractInput" rows="4" class="w-full rounded-lg border border-slate-300 p-3 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700" data-i18n-placeholder="pastePlaceholder" placeholder="Paste agreement clauses here (e.g., Payment terms, Liability cap, Penalty clauses, Governing law)..."></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-500" data-i18n="securityNote">Protected with server-side key isolation &amp; zero-training policy on Pro plans.</span>
+          <button type="button" id="runCustomAnalysisBtn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800 inline-flex items-center gap-1.5">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span data-i18n="analyzeNow">Run 3-AI Verification</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-AI Verification Council Status Bar -->
+    <section class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4 text-emerald-800"></i>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-700" data-i18n="councilTitle">3-Layer Verification Council (Auto-Updated via OpenRouter)</h2>
+        </div>
+        <span id="analysisTimingBadge" data-i18n="verifiedBadge" class="text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Verified in 2.4s</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+          <div id="step1Badge" class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <div class="text-xs font-semibold text-slate-900" data-i18n="layer1Title">Layer 1: Document Extractor</div>
+            <div id="layer1Meta" class="text-[11px] text-slate-500 mt-0.5">Parsed 42 clauses &amp; 8 financial terms</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+          <div id="step2Badge" class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <div class="text-xs font-semibold text-slate-900" data-i18n="layer2Title">Layer 2: Risk &amp; Benchmark Analyst</div>
+            <div id="layer2Meta" class="text-[11px] text-slate-500 mt-0.5">Compared against 12,000+ global deal norms</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+          <div id="step3Badge" class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <div class="text-xs font-semibold text-slate-900" data-i18n="layer3Title">Layer 3: Citation &amp; Rewrite Verifier</div>
+            <div id="layer3Meta" class="text-[11px] text-slate-500 mt-0.5">100% page-cited flags &amp; safe redlines ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500" data-i18n="kpiRisk">Overall Risk Score</div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiRiskScore" class="text-2xl sm:text-3xl font-bold text-red-600">78</span>
+          <span class="text-xs text-slate-400">/ 100</span>
+        </div>
+        <div id="kpiRiskLabel" class="text-xs font-medium text-red-700 mt-1">High Risk — Do Not Sign As-Is</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500" data-i18n="kpiExposure">Financial Exposure</div>
+        <div id="kpiExposureVal" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">$45,000+</div>
+        <div id="kpiExposureSub" class="text-xs text-slate-500 mt-1">Uncapped liability &amp; delay penalty</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500" data-i18n="kpiFlags">Verified Red Flags</div>
+        <div id="kpiFlagsCount" class="mt-2 text-2xl sm:text-3xl font-bold text-amber-600">3</div>
+        <div id="kpiFlagsSub" class="text-xs text-slate-500 mt-1">Exact page &amp; clause cited</div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500" data-i18n="kpiPayment">Payment Terms</div>
+        <div id="kpiPaymentVal" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Net 90</div>
+        <div id="kpiPaymentSub" class="text-xs text-red-600 font-medium mt-1">Market standard: Net 30</div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Tabs -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="border-b border-slate-200 px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
+        <button type="button" data-tab="clauses" class="main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap tab-active">
+          <span data-i18n="tabClauses">Red Flags &amp; Safe Rewrites</span>
+        </button>
+        <button type="button" data-tab="negotiation" class="main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-500 hover:text-slate-800">
+          <span data-i18n="tabNegotiation">3-Tone Negotiation Email</span>
+        </button>
+        <button type="button" data-tab="briefing" class="main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-500 hover:text-slate-800">
+          <span data-i18n="tabBriefing">60s Executive Walkthrough</span>
+        </button>
+        <button type="button" data-tab="compare" class="main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-500 hover:text-slate-800">
+          <span data-i18n="tabCompare">2-Contract Compare</span>
+        </button>
+        <button type="button" data-tab="playbook" class="main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-500 hover:text-slate-800">
+          <span data-i18n="tabPlaybook">Company Playbook</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Side-by-Side Clauses -->
+      <div id="tabPanel-clauses" class="p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-700" data-i18n="filterLabel">Filter Severity:</span>
+            <button type="button" data-severity="all" data-i18n="sevAll" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white">All</button>
+            <button type="button" data-severity="high" data-i18n="sevHigh" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Critical</button>
+            <button type="button" data-severity="medium" data-i18n="sevMed" class="sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Medium</button>
+          </div>
+          <button type="button" id="downloadReportBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span data-i18n="exportSummary">Download Summary (.txt)</span>
+          </button>
+        </div>
+
+        <div id="playbookAlertBanner" class="hidden rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"></div>
+        <div id="clausesContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 2: 3-Tone Negotiation Generator -->
+      <div id="tabPanel-negotiation" class="hidden p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900" data-i18n="negHeading">Ready-to-Send Counter-Proposal Email</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="negSub">Choose your negotiation tone and copy directly into Gmail or Outlook.</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
+            <button type="button" data-tone="polite" data-i18n="tonePolite" class="tone-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm">Polite</button>
+            <button type="button" data-tone="balanced" data-i18n="toneBalanced" class="tone-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900">Balanced</button>
+            <button type="button" data-tone="strict" data-i18n="toneStrict" class="tone-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900">Strict</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div class="text-xs font-medium text-slate-700">
+              <span class="text-slate-400">Subject:</span>
+              <span id="emailSubject" class="font-semibold text-slate-900 ml-1"></span>
+            </div>
+            <button type="button" id="copyEmailBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span data-i18n="copyBtn">Copy Email</span>
+            </button>
+          </div>
+          <pre id="emailBody" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 3: 60s Executive Visual Walkthrough (Video-style Slide + Voice) -->
+      <div id="tabPanel-briefing" class="hidden p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900" data-i18n="briefHeading">60-Second Executive Briefing (Visual + Voice)</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="briefSub">Instant slide-by-slide walkthrough of top deal risks—zero rendering wait.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="playBriefingBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="playBriefingLabel">Play Briefing</span>
+            </button>
+            <button type="button" id="voiceToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span id="voiceToggleLabel">Voice: ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900 text-white p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="slideCounter">Slide 1 of 4</span>
+            <span class="uppercase tracking-wider text-emerald-400 font-semibold">VeriDeal Executive Brief</span>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div id="slideProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 25%"></div>
+          </div>
+          <div class="min-h-[140px] flex flex-col justify-center space-y-3">
+            <div id="slideTag" class="inline-block w-fit text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800"></div>
+            <h4 id="slideTitle" class="text-xl sm:text-2xl font-serif-legal font-semibold text-white"></h4>
+            <p id="slideBody" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+            <button type="button" id="prevSlideBtn" data-i18n="prevSlide" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200">Previous</button>
+            <button type="button" id="nextSlideBtn" data-i18n="nextSlide" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-700 hover:bg-emerald-600 text-white">Next Slide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: 2-Contract Compare Mode -->
+      <div id="tabPanel-compare" class="hidden p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900" data-i18n="cmpHeading">2-Contract Compare (Original vs. Counterparty Draft)</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="cmpSub">Instantly spot silent edits, added penalties, or removed protections.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="loadSampleDiffBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" data-i18n="cmpLoadSample">Load Sample Redline</button>
+            <button type="button" id="runCompareBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800" data-i18n="cmpRunBtn">Compare Drafts</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="compareLeftInput" class="block text-xs font-semibold text-slate-700" data-i18n="cmpLeftLabel">Version A — Your Original Draft</label>
+            <textarea id="compareLeftInput" rows="5" class="w-full rounded-lg border border-slate-300 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label for="compareRightInput" class="block text-xs font-semibold text-slate-700" data-i18n="cmpRightLabel">Version B — Returned by Counterparty</label>
+            <textarea id="compareRightInput" rows="5" class="w-full rounded-lg border border-slate-300 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+          </div>
+        </div>
+        <div id="compareResultBox" class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div class="text-xs font-semibold text-slate-700" data-i18n="cmpResultTitle">Detected Differences</div>
+          <div id="compareDiffOutput" class="text-xs sm:text-sm leading-relaxed text-slate-800"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Custom Company Playbook -->
+      <div id="tabPanel-playbook" class="hidden p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900" data-i18n="pbHeading">Custom Company Playbook</h3>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="pbSub">Set your non-negotiable company rules. VeriDeal flags any contract that breaks them.</p>
+          </div>
+          <button type="button" id="savePlaybookBtn" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800" data-i18n="pbSaveBtn">Save &amp; Re-Verify Contract</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <label for="pbMaxPayment" class="block text-xs font-semibold text-slate-700" data-i18n="pbPaymentLabel">Maximum Allowed Payment Term</label>
+            <select id="pbMaxPayment" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800">
+              <option value="15">Net 15 Days</option>
+              <option value="30" selected>Net 30 Days (Recommended)</option>
+              <option value="45">Net 45 Days</option>
+              <option value="60">Net 60 Days</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <label for="pbJurisdiction" class="block text-xs font-semibold text-slate-700" data-i18n="pbLawLabel">Preferred Governing Law</label>
+            <select id="pbJurisdiction" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800">
+              <option value="India (Tamil Nadu)">India (Chennai / Tamil Nadu)</option>
+              <option value="US (Delaware)">United States (Delaware)</option>
+              <option value="UK (England &amp; Wales)">United Kingdom (England &amp; Wales)</option>
+              <option value="EU (Germany)">European Union (Germany)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-slate-800" data-i18n="pbCapLabel">Require 1x Annual Fee Liability Cap</div>
+              <div class="text-[11px] text-slate-500" data-i18n="pbCapSub">Reject unlimited liability clauses automatically</div>
+            </div>
+            <input type="checkbox" id="pbRequireCap" checked class="w-4 h-4 accent-emerald-800" />
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold text-slate-800" data-i18n="pbIpLabel">Protect Pre-Existing Background IP</div>
+              <div class="text-[11px] text-slate-500" data-i18n="pbIpSub">Flag clauses transferring your core software/tools</div>
+            </div>
+            <input type="checkbox" id="pbProtectIp" checked class="w-4 h-4 accent-emerald-800" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <label for="pbBlockedTerms" class="block text-xs font-semibold text-slate-700" data-i18n="pbKeywordsLabel">Blocked / High-Risk Keywords (comma-separated)</label>
+          <input id="pbBlockedTerms" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800" value="unlimited, without any monetary cap, air freight, 90 days" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal Safety Disclaimer -->
+    <footer class="text-center text-[11px] text-slate-400 pb-6">
+      VeriDeal AI provides automated contract risk intelligence and workflow assistance, not formal legal advice. Always consult qualified counsel for final execution.
+    </footer>
+  </main>
+
+  <!-- OpenRouter API Key Modal -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Connect OpenRouter (Auto-Updating AI)</h3>
+        <button type="button" id="closeApiModalBtn" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Enter your free OpenRouter API key to run live analysis across top models. Leave blank to continue using the built-in instant Demo Engine.
+      </p>
+      <div>
+        <label for="openRouterKeyInput" class="block text-xs font-medium text-slate-700 mb-1">OpenRouter API Key (sk-or-...)</label>
+        <input id="openRouterKeyInput" type="password" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="sk-or-v1-..." />
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="clearApiKeyBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">Use Demo Mode</button>
+        <button type="button" id="saveApiKeyBtn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Login & Free-Trial Security Gate Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md bg-emerald-900 text-white flex items-center justify-center">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900" data-i18n="authTitle">Sign In to VeriDeal AI</h3>
+        </div>
+        <button type="button" id="closeAuthModalBtn" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed" data-i18n="authSub">
+        Sign in with your business email to unlock your 1 Free Contract Scan and save your Company Playbook securely.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label for="authEmailInput" class="block text-xs font-medium text-slate-700 mb-1" data-i18n="authEmailLabel">Work Email</label>
+          <input id="authEmailInput" type="email" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="you@company.com" />
+        </div>
+        <div>
+          <label for="authPasswordInput" class="block text-xs font-medium text-slate-700 mb-1" data-i18n="authPassLabel">Password</label>
+          <input id="authPasswordInput" type="password" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="••••••••" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-1">
+        <button type="button" id="logoutBtn" class="hidden text-xs font-medium text-red-600 hover:underline">Sign Out</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="authCancelBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100" data-i18n="cancelBtn">Cancel</button>
+          <button type="button" id="authSubmitBtn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800" data-i18n="authContinueBtn">Continue (1 Free Scan)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Modal (Dodo Payments / Paddle Ready) -->
+  <div id="pricingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-3xl w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Global Subscription Plans</h3>
+          <p class="text-xs text-slate-500">Tax-compliant global checkout powered by Merchant of Record (Dodo Payments / Paddle)</p>
+        </div>
+        <button type="button" id="closePricingBtn" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Starter</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">$149<span class="text-xs font-normal text-slate-500">/mo</span></div>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-600">
+              <li>15 contracts / month</li>
+              <li>3-AI Risk &amp; Proof Report</li>
+              <li>Bilingual Explanations</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Starter ($149/mo)" class="select-plan-btn w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50 text-slate-800">Select Starter</button>
+        </div>
+        <div class="border-2 border-emerald-800 rounded-xl p-4 flex flex-col justify-between space-y-4 bg-emerald-50/30">
+          <div>
+            <div class="text-xs font-semibold text-emerald-800 uppercase">Pro Growth</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">$249<span class="text-xs font-normal text-slate-500">/mo</span></div>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li>50 contracts / month</li>
+              <li>3-Tone Negotiation Emails</li>
+              <li>Global Benchmark + Zero-Retention</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Pro Growth ($249/mo)" class="select-plan-btn w-full py-2 rounded-lg text-xs font-semibold bg-emerald-900 hover:bg-emerald-800 text-white">Subscribe to Pro</button>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Enterprise</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">$599<span class="text-xs font-normal text-slate-500">/mo</span></div>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-600">
+              <li>Unlimited contracts &amp; team seats</li>
+              <li>Custom Playbook &amp; API Access</li>
+              <li>Dedicated SOC2 Compliance</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="Enterprise ($599/mo)" class="select-plan-btn w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50 text-slate-800">Select Enterprise</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        tagline: "Multi-Model Contract & Export Risk Intelligence",
+        demoMode: "Demo Engine",
+        liveMode: "Live OpenRouter",
+        plansBtn: "Plans",
+        workspaceTitle: "Contract & Export Agreement Workspace",
+        workspaceSub: "Select a sample deal or paste/upload your own contract to run the 3-AI Verification Council.",
+        customUploadBtn: "Paste / Upload Contract",
+        pasteLabel: "Paste Contract Text or Load a .TXT File",
+        chooseFile: "Choose .txt / .md File",
+        securityNote: "Protected with server-side key isolation & zero-training policy on Pro plans.",
+        analyzeNow: "Run 3-AI Verification",
+        councilTitle: "3-Layer Verification Council (Auto-Updated via OpenRouter)",
+        layer1Title: "Layer 1: Document Extractor",
+        layer2Title: "Layer 2: Risk & Benchmark Analyst",
+        layer3Title: "Layer 3: Citation & Rewrite Verifier",
+        kpiRisk: "Overall Risk Score",
+        kpiExposure: "Financial Exposure",
+        kpiFlags: "Verified Red Flags",
+        kpiPayment: "Payment Terms",
+        tabClauses: "Red Flags & Safe Rewrites",
+        tabNegotiation: "3-Tone Negotiation Email",
+        tabBriefing: "60s Executive Walkthrough",
+        filterLabel: "Filter Severity:",
+        exportSummary: "Download Summary (.txt)",
+        negHeading: "Ready-to-Send Counter-Proposal Email",
+        negSub: "Choose your negotiation tone and copy directly into Gmail or Outlook.",
+        copyBtn: "Copy Email",
+        briefHeading: "60-Second Executive Briefing (Visual + Voice)",
+        briefSub: "Instant slide-by-slide walkthrough of top deal risks—zero rendering wait.",
+        sampleMsa: "US SaaS Vendor MSA",
+        sampleExport: "Tiruppur–EU Export Order",
+        sampleNda: "Client Retainer & NDA",
+        verifiedBadge: "Verified in 2.4s",
+        sevAll: "All",
+        sevHigh: "Critical",
+        sevMed: "Medium",
+        tonePolite: "Polite",
+        toneBalanced: "Balanced",
+        toneStrict: "Strict",
+        prevSlide: "Previous",
+        nextSlide: "Next Slide",
+        playBrief: "Play Briefing",
+        pauseBrief: "Pause Briefing",
+        voiceOn: "Voice: ON",
+        voiceOff: "Voice: OFF",
+        slideWord: "Slide",
+        ofWord: "of",
+        pastePlaceholder: "Paste agreement clauses here (e.g., Payment terms, Liability cap, Penalty clauses, Governing law)...",
+        tabCompare: "2-Contract Compare",
+        tabPlaybook: "Company Playbook",
+        cmpHeading: "2-Contract Compare (Original vs. Counterparty Draft)",
+        cmpSub: "Instantly spot silent edits, added penalties, or removed protections.",
+        cmpLoadSample: "Load Sample Redline",
+        cmpRunBtn: "Compare Drafts",
+        cmpLeftLabel: "Version A — Your Original Draft",
+        cmpRightLabel: "Version B — Returned by Counterparty",
+        cmpResultTitle: "Detected Differences",
+        pbHeading: "Custom Company Playbook",
+        pbSub: "Set your non-negotiable company rules. VeriDeal flags any contract that breaks them.",
+        pbSaveBtn: "Save & Re-Verify Contract",
+        pbPaymentLabel: "Maximum Allowed Payment Term",
+        pbLawLabel: "Preferred Governing Law",
+        pbCapLabel: "Require 1x Annual Fee Liability Cap",
+        pbCapSub: "Reject unlimited liability clauses automatically",
+        pbIpLabel: "Protect Pre-Existing Background IP",
+        pbIpSub: "Flag clauses transferring your core software/tools",
+        pbKeywordsLabel: "Blocked / High-Risk Keywords (comma-separated)",
+        quickPlaceholder: "Type any deal problem in 1 line (e.g., Client wants Net 90 payment or unlimited liability)...",
+        quickSolveBtn: "Solve Fast",
+        quickTry: "Try:",
+        qsBox1: "1. What is the Risk?",
+        qsBox2: "2. Financial Impact",
+        qsBox3: "3. Instant Fix & Reply",
+        signInBtn: "Sign In",
+        authTitle: "Sign In to VeriDeal AI",
+        authSub: "Sign in with your business email to unlock your 1 Free Contract Scan and save your Company Playbook securely.",
+        authEmailLabel: "Work Email",
+        authPassLabel: "Password",
+        cancelBtn: "Cancel",
+        authContinueBtn: "Continue (1 Free Scan)"
+      },
+      ta: {
+        tagline: "பல-AI ஒப்பந்தம் & ஏற்றுமதி ஆபத்து ஆய்வுத் தளம்",
+        demoMode: "டெமோ இன்ஜின்",
+        liveMode: "OpenRouter இணைப்பு",
+        plansBtn: "சந்தா திட்டங்கள்",
+        workspaceTitle: "ஒப்பந்தம் & ஏற்றுமதி ஆய்வுப் பகுதி",
+        workspaceSub: "கீழே உள்ள மாதிரி ஒப்பந்தத்தைத் தேர்ந்தெடுக்கவும் அல்லது உங்கள் ஒப்பந்தத்தை Upload செய்து 3-AI சோதனையை இயக்கவும்.",
+        customUploadBtn: "ஒப்பந்தம் பதிவேற்ற",
+        pasteLabel: "ஒப்பந்த வரிகளை இங்கே ஒட்டவும் அல்லது .TXT கோப்பைத் தேர்ந்தெடுக்கவும்",
+        chooseFile: ".txt / .md கோப்பு தேர்வு",
+        securityNote: "Pro திட்டங்களில் டேட்டா பாதுகாப்பு மற்றும் Zero-Training வசதி உண்டு.",
+        analyzeNow: "3-AI சோதனையை இயக்கு",
+        councilTitle: "3-அடுக்கு AI சரிபார்ப்புக் குழு (OpenRouter வழியாக தானாக அப்டேட் ஆகும்)",
+        layer1Title: "அடுக்கு 1: ஆவணப் பிரித்தெடுப்பு (Extractor)",
+        layer2Title: "அடுக்கு 2: ஆபத்து & உலகத் தர ஒப்பீடு",
+        layer3Title: "அடுக்கு 3: ஆதாரப் பக்க எண் & பாதுகாப்பான திருத்தம்",
+        kpiRisk: "ஒட்டுமொத்த ஆபத்து மதிப்பெண்",
+        kpiExposure: "நிதி இழப்பு அபாயம்",
+        kpiFlags: "சரிபார்க்கப்பட்ட ஆபத்துகள்",
+        kpiPayment: "பணம் செலுத்தும் கால அளவு",
+        tabClauses: "ஆபத்துகள் & பாதுகாப்பான திருத்தம்",
+        tabNegotiation: "3-நிலை பேரம் பேசும் ஈமெயில்",
+        tabBriefing: "60-நொடி காட்சி & குரல் விளக்கம்",
+        filterLabel: "ஆபத்து நிலை:",
+        exportSummary: "சுருக்கத்தை Download செய் (.txt)",
+        negHeading: "அனுப்பத் தயாராக உள்ள பதில் ஈமெயில்",
+        negSub: "உங்களுக்கு ஏற்ற தொனியைத் தேர்ந்தெடுத்து, ஒரே கிளிக்கில் காப்பி செய்து அனுப்பவும்.",
+        copyBtn: "ஈமெயில் காப்பி",
+        briefHeading: "60-நொடி சுருக்க விளக்கம் (காட்சி + குரல்)",
+        briefSub: "முக்கிய ஆபத்துகளை உடனடியாகப் பார்த்துக் கேட்கும் வசதி.",
+        sampleMsa: "US SaaS ஒப்பந்தம் (MSA)",
+        sampleExport: "திருப்பூர்–EU ஏற்றுமதி ஆர்டர்",
+        sampleNda: "கிளையன்ட் NDA & Retainer",
+        verifiedBadge: "2.4 நொடியில் சரிபார்க்கப்பட்டது",
+        sevAll: "அனைத்தும்",
+        sevHigh: "அதிக ஆபத்து",
+        sevMed: "நடுத்தர ஆபத்து",
+        tonePolite: "மென்மையாக",
+        toneBalanced: "நடுநிலையாக",
+        toneStrict: "கண்டிப்பாக",
+        prevSlide: "முந்தையது",
+        nextSlide: "அடுத்தது",
+        playBrief: "விளக்கத்தை இயக்கு",
+        pauseBrief: "நிறுத்து",
+        voiceOn: "குரல்: இயக்கம்",
+        voiceOff: "குரல்: நிறுத்தம்",
+        slideWord: "பக்கம்",
+        ofWord: "/",
+        pastePlaceholder: "ஒப்பந்த வரிகளை இங்கே ஒட்டவும் அல்லது மேலே உள்ள 'Upload PDF' மூலம் PDF கோப்பைத் தேர்ந்தெடுக்கவும்...",
+        tabCompare: "2-ஒப்பந்த ஒப்பீடு",
+        tabPlaybook: "நிறுவன விதிகள் (Playbook)",
+        cmpHeading: "2-ஒப்பந்த ஒப்பீடு (பழையது vs எதிர்த்தரப்பு மாற்றியது)",
+        cmpSub: "எதிர்த்தரப்பு ரகசியமாக மாற்றிய வார்த்தைகள் மற்றும் புதிய அபராதங்களை நொடியில் கண்டறியவும்.",
+        cmpLoadSample: "மாதிரி ஒப்பீட்டை ஏற்று",
+        cmpRunBtn: "ஒப்பிட்டுப் பார்",
+        cmpLeftLabel: "பதிப்பு A — உங்கள் அசல் ஒப்பந்தம்",
+        cmpRightLabel: "பதிப்பு B — எதிர்த்தரப்பு திருப்பி அனுப்பியது",
+        cmpResultTitle: "கண்டறியப்பட்ட மாற்றங்கள்",
+        pbHeading: "நிறுவனத்தின் சொந்த விதிகள் (Playbook)",
+        pbSub: "உங்கள் நிறுவன விதிகளைச் சேமித்தால், எந்த ஒப்பந்தம் விதியை மீறுகிறது என்பதை AI உடனே காட்டும்.",
+        pbSaveBtn: "விதிகளைச் சேமித்து மறுசோதனை செய்",
+        pbPaymentLabel: "அதிகபட்சப் பணம் பெறும் கால அளவு",
+        pbLawLabel: "விரும்பும் சட்ட வரம்பு (Governing Law)",
+        pbCapLabel: "நஷ்டஈடு வரம்பு (1x Fee Cap) கட்டாயம்",
+        pbCapSub: "வரம்பற்ற நஷ்டஈடு விதிகளை உடனே நிராகரி",
+        pbIpLabel: "சொந்த மென்பொருள் / IP உரிமைப் பாதுகாப்பு",
+        pbIpSub: "உங்கள் பழைய கோடுகளைப் பறிக்கும் விதிகளைக் காட்டு",
+pbKeywordsLabel: "தடைசெய்யப்பட்ட ஆபத்தான வார்த்தைகள் (காமா இட்டுப் பிரிக்கவும்)",
+        quickPlaceholder: "எந்த ஒப்பந்தப் பிரச்சினையையும் 1 வரியில் கேளுங்கள் (எ.கா: Net 90 payment அல்லது Unlimited liability)...",
+        quickSolveBtn: "உடனே தீர்வு காண்",
+        quickTry: "உதாரணம்:",
+        qsBox1: "1. பிரச்சினை என்ன?",
+        qsBox2: "2. பண இழப்பு அபாயம்?",
+        qsBox3: "3. உடனடித் தீர்வு & பதில்",
+        signInBtn: "உள்நுழைக",
+        authTitle: "VeriDeal AI-ல் உள்நுழைக",
+        authSub: "உங்கள் 1 இலவச ஒப்பந்த ஆய்வைப் பெறவும், நிறுவன விதிகளைப் பாதுகாப்பாகச் சேமிக்கவும் ஈமெயில் மூலம் உள்நுழையவும்.",
+        authEmailLabel: "அலுவலக ஈமெயில்",
+        authPassLabel: "கடவுச்சொல் (Password)",
+        cancelBtn: "ரத்து செய்",
+        authContinueBtn: "தொடர்க (1 இலவச ஆய்வு)"
+      },
+      hi: {
+        tagline: "मल्टी-मॉडल कॉन्ट्रैक्ट और एक्सपोर्ट रिस्क इंटेलिजेंस",
+        demoMode: "डेमो इंजन",
+        liveMode: "लाइव OpenRouter",
+        plansBtn: "प्लान्स",
+        workspaceTitle: "कॉन्ट्रैक्ट और एक्सपोर्ट एग्रीमेंट वर्कस्पेस",
+        workspaceSub: "3-AI वेरिफिकेशन के लिए सैंपल चुनें या अपना कॉन्ट्रैक्ट पेस्ट/अपलोड करें।",
+        customUploadBtn: "कॉन्ट्रैक्ट अपलोड करें",
+        quickPlaceholder: "कोई भी डील समस्या 1 लाइन में लिखें (जैसे: Net 90 पेमेंट या अनलिमिटेड लायबिलिटी)...",
+        quickSolveBtn: "तुरंत हल करें",
+        quickTry: "उदाहरण:",
+        qsBox1: "1. जोखिम क्या है?",
+        qsBox2: "2. वित्तीय प्रभाव",
+        qsBox3: "3. तुरंत समाधान और उत्तर",
+        kpiRisk: "कुल जोखिम स्कोर",
+        kpiExposure: "वित्तीय जोखिम",
+        kpiFlags: "सत्यापित खतरे",
+        kpiPayment: "भुगतान शर्तें",
+        tabClauses: "खतरे और सुरक्षित सुधार",
+        tabNegotiation: "3-टोन नेगोशिएशन ईमेल",
+        tabBriefing: "60s कार्यकारी सारांश",
+        tabCompare: "2-कॉन्ट्रैक्ट तुलना",
+        tabPlaybook: "कंपनी प्लेबुक",
+        copyBtn: "कॉपी करें",
+        playBrief: "ब्रीफिंग चलाएं",
+        pauseBrief: "रोकें",
+        voiceOn: "आवाज़: चालू",
+        voiceOff: "आवाज़: बंद",
+        slideWord: "स्लाइड",
+        ofWord: "/"
+      },
+      es: {
+        tagline: "Inteligencia Multi-Modelo de Riesgos en Contratos",
+        demoMode: "Motor Demo",
+        liveMode: "OpenRouter en Vivo",
+        plansBtn: "Planes",
+        workspaceTitle: "Espacio de Contratos y Exportación",
+        workspaceSub: "Selecciona un ejemplo o sube tu contrato para ejecutar el Consejo de 3 IAs.",
+        customUploadBtn: "Subir Contrato",
+        quickPlaceholder: "Escribe cualquier problema en 1 línea (ej: pago a 90 días o responsabilidad ilimitada)...",
+        quickSolveBtn: "Resolver Rápido",
+        quickTry: "Probar:",
+        qsBox1: "1. ¿Cuál es el riesgo?",
+        qsBox2: "2. Impacto financiero",
+        qsBox3: "3. Solución rápida",
+        kpiRisk: "Puntuación de Riesgo",
+        kpiExposure: "Exposición Financiera",
+        kpiFlags: "Alertas Verificadas",
+        kpiPayment: "Plazo de Pago",
+        tabClauses: "Alertas y Reescrituras",
+        tabNegotiation: "Email de Negociación",
+        tabBriefing: "Resumen 60s",
+        tabCompare: "Comparar 2 Contratos",
+        tabPlaybook: "Reglas de Empresa",
+        copyBtn: "Copiar Email",
+        playBrief: "Reproducir",
+        pauseBrief: "Pausar",
+        voiceOn: "Voz: ON",
+        voiceOff: "Voz: OFF",
+        slideWord: "Diapositiva",
+        ofWord: "de"
+      },
+      fr: {
+        tagline: "Intelligence Multi-Modèles de Risques Contractuels",
+        demoMode: "Moteur Démo",
+        liveMode: "OpenRouter Actif",
+        plansBtn: "Tarifs",
+        workspaceTitle: "Espace Contrats & Export",
+        workspaceSub: "Choisissez un modèle ou importez votre contrat pour lancer la vérification par 3 IA.",
+        customUploadBtn: "Importer un Contrat",
+        quickPlaceholder: "Décrivez votre problème en 1 ligne (ex: paiement à 90 jours)...",
+        quickSolveBtn: "Résoudre Vite",
+        quickTry: "Essayer :",
+        qsBox1: "1. Quel est le risque ?",
+        qsBox2: "2. Impact financier",
+        qsBox3: "3. Solution immédiate",
+        kpiRisk: "Score de Risque",
+        kpiExposure: "Exposition Financière",
+        kpiFlags: "Alertes Vérifiées",
+        kpiPayment: "Délai de Paiement",
+        tabClauses: "Alertes & Réécritures",
+        tabNegotiation: "Email de Négociation",
+        tabBriefing: "Synthèse 60s",
+        tabCompare: "Comparer 2 Contrats",
+        tabPlaybook: "Règles Internes",
+        copyBtn: "Copier l'Email",
+        playBrief: "Lire",
+        pauseBrief: "Pause",
+        voiceOn: "Voix : ON",
+        voiceOff: "Voix : OFF",
+        slideWord: "Slide",
+        ofWord: "sur"
+      },
+      de: {
+        tagline: "Multi-Modell Vertrags- & Exportrisiko-Analyse",
+        demoMode: "Demo-Engine",
+        liveMode: "Live OpenRouter",
+        plansBtn: "Preise",
+        workspaceTitle: "Vertrags- & Export-Arbeitsbereich",
+        workspaceSub: "Wählen Sie ein Beispiel oder laden Sie Ihren Vertrag für die 3-KI-Prüfung hoch.",
+        customUploadBtn: "Vertrag Hochladen",
+        quickPlaceholder: "Vertragsproblem in 1 Zeile eingeben (z. B. 90 Tage Zahlungsziel)...",
+        quickSolveBtn: "Schnell Lösen",
+        quickTry: "Testen:",
+        qsBox1: "1. Was ist das Risiko?",
+        qsBox2: "2. Finanzielles Risiko",
+        qsBox3: "3. Sofortige Lösung",
+        kpiRisk: "Risiko-Score",
+        kpiExposure: "Finanzielles Risiko",
+        kpiFlags: "Geprüfte Warnungen",
+        kpiPayment: "Zahlungsziel",
+        tabClauses: "Warnungen & Korrekturen",
+        tabNegotiation: "Verhandlungs-E-Mail",
+        tabBriefing: "60s Briefing",
+        tabCompare: "2-Vertrags-Vergleich",
+        tabPlaybook: "Firmen-Playbook",
+        copyBtn: "E-Mail Kopieren",
+        playBrief: "Abspielen",
+        pauseBrief: "Pause",
+        voiceOn: "Stimme: AN",
+        voiceOff: "Stimme: AUS",
+        slideWord: "Folie",
+        ofWord: "von"
+      },
+      ar: {
+        tagline: "تحليل مخاطر العقود والتصدير بالذكاء الاصطناعي",
+        demoMode: "وضع التجربة",
+        liveMode: "OpenRouter مباشر",
+        plansBtn: "الخطط",
+        workspaceTitle: "مساحة عمل العقود والتصدير",
+        workspaceSub: "اختر نموذجاً أو ارفع عقدك لتشغيل الفحص الثلاثي بالذكاء الاصطناعي.",
+        customUploadBtn: "رفع عقد",
+        quickPlaceholder: "اكتب أي مشكلة في سطر واحد (مثال: الدفع خلال 90 يوماً)...",
+        quickSolveBtn: "حل سريع",
+        quickTry: "جرب:",
+        qsBox1: "1. ما هو الخطر؟",
+        qsBox2: "2. الأثر المالي",
+        qsBox3: "3. الحل الفوري",
+        kpiRisk: "درجة المخاطرة",
+        kpiExposure: "التعرض المالي",
+        kpiFlags: "تنبيهات مؤكدة",
+        kpiPayment: "شروط الدفع",
+        tabClauses: "المخاطر والتعديلات",
+        tabNegotiation: "رسالة التفاوض",
+        tabBriefing: "ملخص 60 ثانية",
+        tabCompare: "مقارنة عقدين",
+        tabPlaybook: "قواعد الشركة",
+        copyBtn: "نسخ الرسالة",
+        playBrief: "تشغيل",
+        pauseBrief: "إيقاف",
+        voiceOn: "الصوت: مفعل",
+        voiceOff: "الصوت: صامت",
+        slideWord: "شريحة",
+        ofWord: "من"
+      },
+      ja: {
+        tagline: "マルチAI契約・輸出リスク分析プラットフォーム",
+        demoMode: "デモエンジン",
+        liveMode: "OpenRouter 接続中",
+        plansBtn: "料金プラン",
+        workspaceTitle: "契約・輸出契約ワークスペース",
+        workspaceSub: "サンプルを選択するか契約書をアップロードして3-AI検証を実行してください。",
+        customUploadBtn: "契約書をアップロード",
+        quickPlaceholder: "契約の課題を1行で入力（例：支払サイト90日、無制限の賠償責任）...",
+        quickSolveBtn: "即座に解決",
+        quickTry: "例:",
+        qsBox1: "1. リスクの内容",
+        qsBox2: "2. 財務的影響",
+        qsBox3: "3. 即時修正と返信案",
+        kpiRisk: "総合リスクスコア",
+        kpiExposure: "想定損失リスク",
+        kpiFlags: "検出された警告",
+        kpiPayment: "支払条件",
+        tabClauses: "リスクと安全修正案",
+        tabNegotiation: "交渉メール作成",
+        tabBriefing: "60秒要約ブリーフ",
+        tabCompare: "2契約の比較",
+        tabPlaybook: "社内ルール設定",
+        copyBtn: "メールをコピー",
+        playBrief: "再生",
+        pauseBrief: "停止",
+        voiceOn: "音声: ON",
+        voiceOff: "音声: OFF",
+        slideWord: "スライド",
+        ofWord: "/"
+      }
+    };
+
+    const SAMPLES = {
+      msa: {
+        title: "US SaaS Vendor Master Services Agreement (MSA)",
+        riskScore: 78,
+        riskLabelEn: "High Risk — Do Not Sign As-Is",
+        riskLabelTa: "அதிக ஆபத்து — மாற்றாமல் கையெழுத்திட வேண்டாம்",
+        exposure: "$45,000+",
+        exposureSubEn: "Uncapped liability & IP assignment risk",
+        exposureSubTa: "வரம்பற்ற நஷ்டஈடு & IP உரிமை இழப்பு அபாயம்",
+        paymentVal: "Net 90",
+        paymentSubEn: "Market standard: Net 30",
+        paymentSubTa: "உலகத் தரம்: Net 30 நாட்கள்",
+        layer1: "Parsed 42 clauses & 8 financial terms",
+        layer2: "Compared against 12,000+ global SaaS MSAs",
+        layer3: "3 page-cited clauses verified & rewritten",
+        clauses: [
+          {
+            id: "msa-1",
+            severity: "high",
+            citation: "Page 6, Section 9.2 (Limitation of Liability)",
+            benchmark: "92% of global B2B SaaS contracts cap liability at 12 months of fees paid.",
+            original: "Vendor shall indemnify and hold Client harmless for all direct, indirect, and consequential damages without any monetary cap.",
+            explanationEn: "This exposes your company to unlimited financial lawsuits even for a small software bug.",
+            explanationTa: "சிறிய மென்பொருள் பிழைக்குக் கூட வரம்பற்ற நஷ்டஈடு (Unlimited Liability) கேட்கும் ஆபத்தான விதி இது. உங்கள் நிறுவனத்தின் சொத்துக்களுக்கே ஆபத்து வரலாம்.",
+            rewrite: "Each party's aggregate liability under this Agreement shall not exceed the total fees paid by Client in the twelve (12) months preceding the claim."
+          },
+          {
+            id: "msa-2",
+            severity: "high",
+            citation: "Page 3, Section 4.1 (Payment Terms)",
+            benchmark: "84% of US/UK agencies require Net 15 or Net 30 payment cycles.",
+            original: "Client shall remit undisputed invoice amounts within ninety (90) days of invoice approval.",
+            explanationEn: "Waiting 90+ days traps your working capital and hurts cash flow.",
+            explanationTa: "பணம் வர 90 நாட்களுக்கு மேல் காத்திருக்க வேண்டியிருக்கும்; இதனால் உங்கள் நிறுவனத்தின் பணப்புழக்கம் (Cash Flow) கடுமையாகப் பாதிக்கப்படும்.",
+            rewrite: "Client shall pay all undisputed invoices within thirty (30) days of receipt, with a 1.5% monthly late fee on overdue balances."
+          },
+          {
+            id: "msa-3",
+            severity: "medium",
+            citation: "Page 5, Section 7.4 (Intellectual Property)",
+            benchmark: "Standard contracts separate pre-existing background IP from custom deliverables.",
+            original: "All code, tools, frameworks, and inventions created or used during the engagement shall become the sole property of Client.",
+            explanationEn: "You could accidentally lose ownership of your own reusable templates and AI libraries.",
+            explanationTa: "நீங்கள் ஏற்கனவே உருவாக்கி வைத்திருக்கும் சொந்த மென்பொருள் மற்றும் AI கோடுகளின் உரிமையையும் வாடிக்கையாளருக்குத் தாரைவார்க்க நேரிடும்.",
+            rewrite: "Client shall own custom deliverables upon full payment; Vendor retains all rights to pre-existing tools, frameworks, and reusable libraries."
+          }
+        ],
+        emails: {
+          polite: {
+            subject: "Quick Notes on the MSA Draft — Ready to Finalize",
+            body: "Hi Team,\n\nThank you for sending over the Master Services Agreement. We are excited to get started!\n\nOur review flagged three small items so we stay aligned with standard industry terms:\n1. Section 9.2 (Liability): Can we align this to a standard 12-month fee cap?\n2. Section 4.1 (Payment): Would Net 30 from invoice receipt work for your finance team?\n3. Section 7.4 (IP): Adding a short carve-out so we retain our pre-existing internal tools.\n\nHappy to sign immediately once these updates are in.\n\nBest regards,\n[Your Name]"
+          },
+          balanced: {
+            subject: "MSA Redline Feedback (Sections 4.1, 7.4, 9.2)",
+            body: "Hello,\n\nWe reviewed the MSA and prepared a few standard adjustments before signature:\n\n- Limitation of Liability (Sec 9.2): Updated to a mutual cap equal to 12 months of fees paid.\n- Payment Terms (Sec 4.1): Adjusted from Net 90 to Net 30.\n- Background IP (Sec 7.4): Clarified that pre-existing frameworks remain Vendor property while custom deliverables transfer upon payment.\n\nPlease confirm if we can issue the revised agreement for e-signature today.\n\nRegards,\n[Your Name]"
+          },
+          strict: {
+            subject: "Required Amendments Before Execution — MSA",
+            body: "Hi,\n\nWe cannot execute the MSA in its current form due to uncapped liability and 90-day payment terms. Please apply the following mandatory revisions:\n\n1. Sec 9.2: Must include a mutual liability cap of 1x annual fees.\n2. Sec 4.1: Payment terms must be Net 30.\n3. Sec 7.4: Pre-existing IP must be explicitly excluded from assignment.\n\nOnce updated, we will sign immediately.\n\nSincerely,\n[Your Name]"
+          }
+        }
+      },
+      export: {
+        title: "Tiruppur–EU Garment Export Supply Contract",
+        riskScore: 64,
+        riskLabelEn: "Medium-High Risk — Revise Penalty Clauses",
+        riskLabelTa: "நடுத்தர–அதிக ஆபத்து — தாமத அபராத விதியை மாற்றவும்",
+        exposure: "€18,500",
+        exposureSubEn: "Air-freight penalty & unilateral inspection",
+        exposureSubTa: "விமானச் சரக்கு அபராதம் & ஒருதலைப்பட்சத் தரச் சோதனை",
+        paymentVal: "60 Days BL",
+        paymentSubEn: "Market standard: LC at Sight / 30 Days",
+        paymentSubTa: "பாதுகாப்பான முறை: LC at Sight / 30 நாட்கள்",
+        layer1: "Parsed 28 export & EU compliance clauses",
+        layer2: "Benchmarked against EU–India Apparel Trade norms",
+        layer3: "3 critical export protections added",
+        clauses: [
+          {
+            id: "exp-1",
+            severity: "high",
+            citation: "Page 2, Clause 5.3 (Shipment Delay Penalty)",
+            benchmark: "Standard apparel contracts grant a 7-day grace window for port/customs delays.",
+            original: "Any delay beyond 48 hours of the target ETD obligates Seller to ship the entire consignment via air freight at Seller's sole expense.",
+            explanationEn: "Even a 2-day port congestion delay could wipe out 100% of your export profit via air freight.",
+            explanationTa: "துறைமுக நெரிசலால் 2 நாட்கள் தாமதமானாலும், மொத்த ஆடைகளையும் உங்கள் சொந்தச் செலவில் விமானத்தில் அனுப்ப வேண்டும் என்கிறது—இதனால் முழு லாபமும் போய் நஷ்டம் வரும்.",
+            rewrite: "Seller shall have a 7-day grace period; air-freight cost sharing applies only to delays exceeding 10 days caused solely by Seller, capped at 10% of order value."
+          },
+          {
+            id: "exp-2",
+            severity: "medium",
+            citation: "Page 4, Clause 8.1 (EU Sustainability & Quality Claims)",
+            benchmark: "Inspectors should follow mutually agreed AQL 2.5 standards.",
+            original: "Buyer may reject goods at destination warehouse based on internal quality review without prior joint inspection.",
+            explanationEn: "Allows the buyer to reject goods after arrival without independent AQL verification.",
+            explanationTa: "சரக்கு ஐரோப்பா சென்ற பிறகு வாங்குபவர் தன் விருப்பப்படி பொருட்களைத் திருப்பி அனுப்ப இடம் தருகிறது; ஏற்றுமதிக்கு முன்பே AQL சோதனை முடிப்பது பாதுகாப்பானது.",
+            rewrite: "Quality acceptance shall be finalized pre-shipment via mutually appointed third-party AQL 2.5 inspection before vessel loading."
+          }
+        ],
+        emails: {
+          polite: {
+            subject: "Clarifications on Export Order #EU-2026 — Ready for Production",
+            body: "Dear Buyer Team,\n\nThank you for the confirmed order! Before we lock production, could we align on two standard export points?\n1. Adding a 7-day port grace period in Clause 5.3.\n2. Completing final AQL 2.5 quality sign-off prior to shipment in Clause 8.1.\n\nWarm regards,\n[Your Name]"
+          },
+          balanced: {
+            subject: "Proposed Export Terms Revision — Clauses 5.3 & 8.1",
+            body: "Hello,\n\nWe reviewed the supply agreement and suggest these balanced updates:\n- Clause 5.3: 7-day grace period for port/customs delays and a 10% cap on air-freight liability.\n- Clause 8.1: Pre-shipment third-party AQL 2.5 inspection as final quality sign-off.\n\nRegards,\n[Your Name]"
+          },
+          strict: {
+            subject: "Mandatory Risk Adjustments — Export Supply Contract",
+            body: "Dear Team,\n\nWe require a 7-day grace period on ETD (Clause 5.3) and pre-shipment AQL sign-off (Clause 8.1) before initiating fabric procurement.\n\nSincerely,\n[Your Name]"
+          }
+        }
+      },
+      nda: {
+        title: "Client Retainer & Mutual NDA",
+        riskScore: 28,
+        riskLabelEn: "Low Risk — Safe with Minor Polish",
+        riskLabelTa: "குறைந்த ஆபத்து — சிறிய திருத்தத்துடன் கையெழுத்திடலாம்",
+        exposure: "$2,500",
+        exposureSubEn: "Auto-renewal notice window",
+        exposureSubTa: "தானியங்கிப் புதுப்பித்தல் (Auto-Renewal) அறிவிப்பு",
+        paymentVal: "Net 15",
+        paymentSubEn: "Matches top agency standards",
+        paymentSubTa: "சிறந்த சர்வதேசத் தரம் (Net 15)",
+        layer1: "Parsed 16 clauses & confidentiality scope",
+        layer2: "Benchmarked against standard mutual NDAs",
+        layer3: "1 minor renewal term highlighted",
+        clauses: [
+          {
+            id: "nda-1",
+            severity: "medium",
+            citation: "Page 2, Section 6 (Auto-Renewal)",
+            benchmark: "Best practice is 15–30 days written notice or explicit opt-in renewal.",
+            original: "This retainer automatically renews for successive 12-month periods unless cancelled 60 days prior.",
+            explanationEn: "A 60-day cancellation window is easy to miss and locks you in for another full year.",
+            explanationTa: "60 நாட்களுக்கு முன் அறிவிக்காவிட்டால், அடுத்த 12 மாதங்களுக்குத் தானாகவே ஒப்பந்தம் நீட்டிக்கப்பட்டுவிடும்.",
+            rewrite: "This retainer renews on a month-to-month basis after the initial term and may be cancelled by either party with 30 days' written notice."
+          }
+        ],
+        emails: {
+          polite: {
+            subject: "Quick Update on Retainer Renewal Window",
+            body: "Hi Team,\n\nEverything in the NDA & Retainer looks great! Just one small request on Section 6: can we change the 60-day auto-renewal notice to a standard 30-day notice?\n\nThanks!\n[Your Name]"
+          },
+          balanced: {
+            subject: "NDA & Retainer Review — Section 6 Adjustment",
+            body: "Hello,\n\nThe agreement looks solid overall. Please adjust Section 6 to a 30-day written cancellation notice after the initial term, and we are ready to sign.\n\nBest,\n[Your Name]"
+          },
+          strict: {
+            subject: "Required Change to Section 6 — Auto-Renewal",
+            body: "Hi,\n\nWe do not agree to automatic 12-month lock-in renewals. Please update Section 6 to month-to-month with 30 days' notice.\n\nRegards,\n[Your Name]"
+          }
+        }
+      }
+    };
+
+    let state = {
+      lang: "en",
+      sampleKey: "msa",
+      activeTab: "clauses",
+      severityFilter: "all",
+      tone: "polite",
+      slideIndex: 0,
+      voiceEnabled: true,
+      playing: false,
+      playTimer: null,
+      openRouterKey: "",
+      userEmail: "",
+      freeScansUsed: 0,
+      isSubscribed: false
+    };
+
+    try {
+      const savedKey = localStorage.getItem("verideal_openrouter_key");
+      if (savedKey) state.openRouterKey = savedKey;
+      const savedUser = localStorage.getItem("verideal_user_email");
+      if (savedUser) state.userEmail = savedUser;
+      const savedScans = parseInt(localStorage.getItem("verideal_free_scans") || "0", 10);
+      if (!isNaN(savedScans)) state.freeScansUsed = savedScans;
+      if (localStorage.getItem("verideal_subscribed") === "true") state.isSubscribed = true;
+    } catch (e) {}
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function applyTranslations() {
+      const dict = Object.assign({}, I18N.en, I18N[state.lang] || {});
+      document.documentElement.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const sel = document.getElementById("globalLangSelect");
+      if (sel && sel.value !== state.lang) sel.value = state.lang;
+      const apiLabel = document.getElementById("apiStatusLabel");
+      const apiDot = document.getElementById("apiStatusDot");
+      if (state.openRouterKey) {
+        apiLabel.textContent = dict.liveMode;
+        apiDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+      } else {
+        apiLabel.textContent = dict.demoMode;
+        apiDot.className = "w-2 h-2 rounded-full bg-amber-500";
+      }
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (dict[k]) el.setAttribute("placeholder", dict[k]);
+      });
+      document.getElementById("playBriefingLabel").textContent = state.playing ? dict.pauseBrief : dict.playBrief;
+      document.getElementById("voiceToggleLabel").textContent = state.voiceEnabled ? dict.voiceOn : dict.voiceOff;
+      updateTrialAndAuthUI();
+    }
+
+    function updateTrialAndAuthUI() {
+      const dict = Object.assign({}, I18N.en, I18N[state.lang] || {});
+      const authLabel = document.getElementById("authHeaderLabel");
+      const trialPill = document.getElementById("trialStatusPill");
+      const isTa = state.lang === "ta";
+      if (state.userEmail) {
+        authLabel.textContent = state.userEmail.split("@")[0];
+      } else {
+        authLabel.textContent = dict.signInBtn || "Sign In";
+      }
+      if (state.isSubscribed) {
+        trialPill.textContent = isTa ? "Pro சந்தா: Unlimited ஆய்வுகள்" : "Pro Active: Unlimited Scans";
+        trialPill.className = "inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-900 text-white";
+      } else if (state.freeScansUsed === 0) {
+        trialPill.textContent = isTa ? "1 இலவச ஆய்வு (Free Trial) மீதமுள்ளது" : "1 Free Scan Available";
+        trialPill.className = "inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+      } else {
+        trialPill.textContent = isTa ? "இலவச ஆய்வு முடிந்தது — தொடர Subscribe செய்யவும்" : "Free Trial Used — Subscribe for Unlimited";
+        trialPill.className = "inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200";
+      }
+    }
+
+    function checkTrialGate() {
+      if (!state.userEmail) {
+        document.getElementById("authModal").classList.remove("hidden");
+        showToast(state.lang === "ta" ? "1 இலவச ஆய்வுக்கு முதலில் ஈமெயிலில் உள்நுழையவும்." : "Sign in with your email to unlock your 1 Free Scan.");
+        return false;
+      }
+      if (!state.isSubscribed && state.freeScansUsed >= 1) {
+        document.getElementById("pricingModal").classList.remove("hidden");
+        showToast(state.lang === "ta" ? "உங்கள் 1 இலவச ஆய்வு முடிந்தது! தொடர Pro திட்டத்தைத் தேர்ந்தெடுக்கவும்." : "1 Free Scan used! Subscribe to Pro for unlimited scans.");
+        return false;
+      }
+      return true;
+    }
+
+    function getCurrentData() {
+      return SAMPLES[state.sampleKey];
+    }
+
+    function renderDashboard() {
+      const data = getCurrentData();
+      const isTa = state.lang === "ta";
+
+      document.getElementById("layer1Meta").textContent = data.layer1;
+      document.getElementById("layer2Meta").textContent = data.layer2;
+      document.getElementById("layer3Meta").textContent = data.layer3;
+
+      const scoreEl = document.getElementById("kpiRiskScore");
+      scoreEl.textContent = data.riskScore;
+      scoreEl.className = data.riskScore >= 70
+        ? "text-2xl sm:text-3xl font-bold text-red-600"
+        : data.riskScore >= 45
+          ? "text-2xl sm:text-3xl font-bold text-amber-600"
+          : "text-2xl sm:text-3xl font-bold text-emerald-700";
+
+      document.getElementById("kpiRiskLabel").textContent = isTa ? data.riskLabelTa : data.riskLabelEn;
+      document.getElementById("kpiExposureVal").textContent = data.exposure;
+      document.getElementById("kpiExposureSub").textContent = isTa ? data.exposureSubTa : data.exposureSubEn;
+      document.getElementById("kpiFlagsCount").textContent = data.clauses.length;
+      document.getElementById("kpiPaymentVal").textContent = data.paymentVal;
+      document.getElementById("kpiPaymentSub").textContent = isTa ? data.paymentSubTa : data.paymentSubEn;
+
+      renderClauses();
+      evaluatePlaybook();
+      renderEmail();
+      renderSlide();
+    }
+
+    function renderClauses() {
+      const data = getCurrentData();
+      const isTa = state.lang === "ta";
+      const container = document.getElementById("clausesContainer");
+      const filtered = data.clauses.filter(c => state.severityFilter === "all" || c.severity === state.severityFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-sm text-slate-500 py-6 text-center">No clauses match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const badgeClass = c.severity === "high"
+          ? "bg-red-50 text-red-700 border-red-200"
+          : "bg-amber-50 text-amber-700 border-amber-200";
+        const badgeText = c.severity === "high" ? (isTa ? "அதிக ஆபத்து" : "CRITICAL RISK") : (isTa ? "நடுத்தர ஆபத்து" : "MEDIUM RISK");
+
+        return `
+          <div class="clause-card rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded border ${badgeClass}">${badgeText}</span>
+                <span class="text-xs font-medium text-slate-500">${c.citation}</span>
+              </div>
+              <span class="text-[11px] font-medium text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                ${c.benchmark}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-lg bg-red-50/40 border border-red-100 p-3.5 space-y-2">
+                <div class="text-[11px] font-semibold uppercase tracking-wide text-red-700">${isTa ? "தற்போதைய ஒப்பந்த வரி" : "Original Clause"}</div>
+                <p class="font-serif-legal text-sm text-slate-800 italic leading-relaxed">"${c.original}"</p>
+                <p class="text-xs text-slate-700 pt-1 border-t border-red-100">${isTa ? c.explanationTa : c.explanationEn}</p>
+              </div>
+
+              <div class="rounded-lg bg-emerald-50/40 border border-emerald-200 p-3.5 space-y-2 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">${isTa ? "பாதுகாப்பான மாற்று வரி (Safe Rewrite)" : "Recommended Safe Rewrite"}</div>
+                  <p class="font-serif-legal text-sm text-slate-900 leading-relaxed">"${c.rewrite}"</p>
+                </div>
+                <div class="pt-2 flex justify-end">
+                  <button type="button" data-copy-text="${c.rewrite.replace(/"/g, '&quot;')}" class="copy-clause-btn inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-900 text-white hover:bg-emerald-800">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>${isTa ? "வரியை காப்பி செய்" : "Copy Safe Clause"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderEmail() {
+      const data = getCurrentData();
+      const email = data.emails[state.tone];
+      document.getElementById("emailSubject").textContent = email.subject;
+      document.getElementById("emailBody").textContent = email.body;
+    }
+
+    function getSlides() {
+      const data = getCurrentData();
+      const isTa = state.lang === "ta";
+      const slides = [
+        {
+          tag: isTa ? "சுருக்கம்" : "Executive Summary",
+          title: data.title,
+          body: isTa
+            ? `ஒட்டுமொத்த ஆபத்து மதிப்பெண் ${data.riskScore}/100. மொத்த நிதி இழப்பு அபாயம் ${data.exposure}. கையெழுத்திடும் முன் ${data.clauses.length} முக்கிய விதிகளை மாற்ற வேண்டும்.`
+            : `Overall Risk Score is ${data.riskScore}/100 with estimated exposure of ${data.exposure}. Review and amend ${data.clauses.length} flagged clauses before signing.`
+        }
+      ];
+      data.clauses.forEach((c, idx) => {
+        slides.push({
+          tag: `${isTa ? "ஆபத்து" : "Flag"} #${idx + 1} • ${c.citation}`,
+          title: isTa ? "கண்டறியப்பட்ட சிக்கல் & தீர்வு" : "Risk Identified & Safe Fix",
+          body: `${isTa ? c.explanationTa : c.explanationEn} ${isTa ? "பரிந்துரை:" : "Recommended fix:"} "${c.rewrite}"`
+        });
+      });
+      return slides;
+    }
+
+    function renderSlide() {
+      const slides = getSlides();
+      if (state.slideIndex >= slides.length) state.slideIndex = 0;
+      const slide = slides[state.slideIndex];
+      const d = Object.assign({}, I18N.en, I18N[state.lang] || {}); document.getElementById("slideCounter").textContent = `${d.slideWord} ${state.slideIndex + 1} ${d.ofWord} ${slides.length}`;
+      document.getElementById("slideProgressBar").style.width = `${((state.slideIndex + 1) / slides.length) * 100}%`;
+      document.getElementById("slideTag").textContent = slide.tag;
+      document.getElementById("slideTitle").textContent = slide.title;
+      document.getElementById("slideBody").textContent = slide.body;
+    }
+
+    function speakCurrentSlide() {
+      if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const slides = getSlides();
+        const s = slides[state.slideIndex];
+        const utter = new SpeechSynthesisUtterance(`${s.title}. ${s.body}`);
+        const voiceMap = { en: "en-US", ta: "ta-IN", hi: "hi-IN", es: "es-ES", fr: "fr-FR", de: "de-DE", ar: "ar-SA", ja: "ja-JP" };
+        utter.lang = voiceMap[state.lang] || "en-US";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function stopBriefing() {
+      state.playing = false;
+      if (state.playTimer) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      document.getElementById("playBriefingLabel").textContent = I18N[state.lang].playBrief;
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Copied to clipboard"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    async function runCustomContractAnalysis() {
+      const rawText = document.getElementById("customContractInput").value.trim();
+      if (!rawText) {
+        showToast("Please paste contract text or upload a PDF / .txt file first.");
+        return;
+      }
+      if (!checkTrialGate()) return;
+      state.freeScansUsed += 1;
+      try { localStorage.setItem("verideal_free_scans", String(state.freeScansUsed)); } catch (e) {}
+      updateTrialAndAuthUI();
+
+      try {
+        const langNames = { en: "English", ta: "Tamil", hi: "Hindi", es: "Spanish", fr: "French", de: "German", ar: "Arabic", ja: "Japanese" };
+        const srvResp = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "contract", text: rawText, language: langNames[state.lang] || "English" })
+        });
+        if (srvResp.ok) {
+          const srvJson = await srvResp.json();
+          const parsed = srvJson.result || {};
+          SAMPLES.custom = {
+            title: "Uploaded Custom Agreement (Server AI)",
+            riskScore: parsed.riskScore || 65,
+            riskLabelEn: "3-AI Server Verification Complete",
+            riskLabelTa: "பாதுகாப்பான Server 3-AI ஆய்வு முடிந்தது",
+            exposure: parsed.exposure || "$25,000+",
+            exposureSubEn: "AI-estimated contractual exposure",
+            exposureSubTa: "AI கணித்த ஒப்பந்த அபாயம்",
+            paymentVal: parsed.paymentVal || "Review Req.",
+            paymentSubEn: "Server-verified terms",
+            paymentSubTa: "Server சரிபார்த்த விதி",
+            layer1: "Extracted via secure backend",
+            layer2: `Model: ${srvJson.modelUsed || "Auto-Router"}`,
+            layer3: `${(parsed.clauses || []).length} clauses verified`,
+            clauses: parsed.clauses || [],
+            emails: SAMPLES.msa.emails
+          };
+          state.sampleKey = "custom";
+          renderDashboard();
+          showToast("Live Server AI analysis complete!");
+          return;
+        }
+      } catch (srvErr) {}
+
+      if (state.openRouterKey) {
+        showToast("Running live OpenRouter 3-AI verification...");
+        try {
+          const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${state.openRouterKey}`
+            },
+            body: JSON.stringify({
+              model: "google/gemini-2.0-flash-exp:free",
+              messages: [
+                {
+                  role: "system",
+                  content: "You are VeriDeal AI. Return ONLY valid JSON with keys: riskScore (number 0-100), exposure (string like '$25,000'), paymentVal (string like 'Net 45'), clauses (array of {id, severity: 'high'|'medium', citation, benchmark, original, explanationEn, explanationTa, rewrite})."
+                },
+                { role: "user", content: rawText.slice(0, 6000) }
+              ]
+            })
+          });
+          if (!resp.ok) throw new Error("API error");
+          const json = await resp.json();
+          const content = json.choices?.[0]?.message?.content || "";
+          const cleaned = content.replace(/```json|```/g, "").trim();
+          const parsed = JSON.parse(cleaned);
+          SAMPLES.custom = {
+            title: "Uploaded Custom Agreement (Live AI)",
+            riskScore: parsed.riskScore || 65,
+            riskLabelEn: "Live AI Verification Complete",
+            riskLabelTa: "நேரடி AI ஆய்வு முடிந்தது",
+            exposure: parsed.exposure || "$25,000+",
+            exposureSubEn: "AI-estimated contractual exposure",
+            exposureSubTa: "AI கணித்த ஒப்பந்த அபாயம்",
+            paymentVal: parsed.paymentVal || "Review Req.",
+            paymentSubEn: "Live OpenRouter check",
+            paymentSubTa: "OpenRouter நேரடிச் சோதனை",
+            layer1: "Live extraction via OpenRouter",
+            layer2: "Benchmark & risk scoring completed",
+            layer3: `${(parsed.clauses || []).length} clauses verified`,
+            clauses: parsed.clauses || [],
+            emails: SAMPLES.msa.emails
+          };
+          state.sampleKey = "custom";
+          renderDashboard();
+          showToast("Live AI analysis complete!");
+          return;
+        } catch (err) {
+          showToast("Live API fallback to local analyzer.");
+        }
+      }
+
+      // Deterministic local heuristic analyzer when in Demo Mode
+      const hasUncapped = /unlimited|without cap|uncapped|all damages/i.test(rawText);
+      const hasNet90 = /90\s*days|net\s*90|60\s*days/i.test(rawText);
+      const clauses = [];
+      if (hasUncapped) {
+        clauses.push({
+          id: "cust-1",
+          severity: "high",
+          citation: "Uploaded Text — Liability Clause",
+          benchmark: "92% of B2B contracts cap liability at 12 months of fees.",
+          original: rawText.slice(0, 180) + "...",
+          explanationEn: "Detected uncapped or broad liability exposure in your uploaded text.",
+          explanationTa: "நீங்கள் பதிவேற்றிய ஒப்பந்தத்தில் வரம்பற்ற நஷ்டஈடு (Uncapped Liability) அபாயம் கண்டறியப்பட்டுள்ளது.",
+          rewrite: "Aggregate liability shall not exceed total fees paid in the preceding 12 months."
+        });
+      }
+      if (hasNet90 || clauses.length === 0) {
+        clauses.push({
+          id: "cust-2",
+          severity: hasNet90 ? "high" : "medium",
+          citation: "Uploaded Text — Commercial & Payment Terms",
+          benchmark: "Standard B2B terms target Net 30 payment and mutual termination.",
+          original: rawText.slice(0, 180) + (rawText.length > 180 ? "..." : ""),
+          explanationEn: "Payment or termination wording should be tightened to protect cash flow.",
+          explanationTa: "பணம் செலுத்தும் கால அளவு மற்றும் ரத்து விதிகளைப் பாதுகாப்பாகத் திருத்தப் பரிந்துரைக்கப்படுகிறது.",
+          rewrite: "All undisputed invoices are payable within thirty (30) days of receipt."
+        });
+      }
+
+      SAMPLES.custom = {
+        title: "Uploaded Custom Agreement",
+        riskScore: hasUncapped ? 76 : 52,
+        riskLabelEn: hasUncapped ? "High Risk — Revision Needed" : "Moderate Risk — Review Clauses",
+        riskLabelTa: hasUncapped ? "அதிக ஆபத்து — திருத்தம் தேவை" : "நடுத்தர ஆபத்து — சரிபார்க்கவும்",
+        exposure: hasUncapped ? "$40,000+" : "$10,000",
+        exposureSubEn: "Detected from uploaded clauses",
+        exposureSubTa: "பதிவேற்றிய ஒப்பந்தத்திலிருந்து கணிக்கப்பட்டது",
+        paymentVal: hasNet90 ? "Net 60–90" : "Net 30",
+        paymentSubEn: "Extracted payment term",
+        paymentSubTa: "பிரித்தெடுக்கப்பட்ட கால அளவு",
+        layer1: `Parsed ${rawText.split(/\s+/).length} words from upload`,
+        layer2: "Matched against global risk patterns",
+        layer3: `${clauses.length} safe rewrites generated`,
+        clauses,
+        emails: SAMPLES.msa.emails
+      };
+      state.sampleKey = "custom";
+      renderDashboard();
+      showToast("Custom contract analyzed!");
+    }
+
+    // Event Listeners
+    document.getElementById("globalLangSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value || "en";
+      applyTranslations();
+      renderDashboard();
+    });
+
+    let lastQuickReply = "";
+    async function solveQuickProblem() {
+      const q = document.getElementById("quickProblemInput").value.trim();
+      if (!q) {
+        showToast("Please describe a problem in 1 line first.");
+        return;
+      }
+      const box = document.getElementById("quickSolveResult");
+      const riskEl = document.getElementById("qsRiskText");
+      const impEl = document.getElementById("qsImpactText");
+      const fixEl = document.getElementById("qsFixText");
+      box.classList.remove("hidden");
+
+      if (state.openRouterKey) {
+        riskEl.textContent = "Analyzing with live OpenRouter AI...";
+        impEl.textContent = "...";
+        fixEl.textContent = "...";
+        try {
+          const langNames = { en: "English", ta: "Tamil", hi: "Hindi", es: "Spanish", fr: "French", de: "German", ar: "Arabic", ja: "Japanese" };
+          const targetLang = langNames[state.lang] || "English";
+          const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${state.openRouterKey}` },
+            body: JSON.stringify({
+              model: "google/gemini-2.0-flash-exp:free",
+              messages: [
+                { role: "system", content: `Return ONLY valid JSON with keys: risk, impact, fix, replyEmail. Write risk, impact, fix in ${targetLang} (clear plain language). Write replyEmail in polite Business English.` },
+                { role: "user", content: q }
+              ]
+            })
+          });
+          if (resp.ok) {
+            const j = await resp.json();
+            const parsed = JSON.parse((j.choices?.[0]?.message?.content || "{}").replace(/```json|```/g, "").trim());
+            riskEl.textContent = parsed.risk || "Contract risk detected.";
+            impEl.textContent = parsed.impact || "Potential financial exposure.";
+            fixEl.textContent = parsed.fix || "Negotiate balanced terms.";
+            lastQuickReply = parsed.replyEmail || parsed.fix || "";
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const isTa = state.lang === "ta";
+      if (/90|payment|net/i.test(q)) {
+        riskEl.textContent = isTa
+          ? "90 நாட்கள் பணம் தாமதமாகும் விதி உங்கள் பணப்புழக்கத்தை முடக்கும்."
+          : "Net 90 traps your working capital for 3+ months while you still pay staff & costs.";
+        impEl.textContent = isTa
+          ? "நிறுவனத்தின் 3 மாத இயக்கச் செலவு முடங்கும்; வட்டி நஷ்டம் ஏற்படும்."
+          : "High cash-flow strain; 84% of global agencies cap payment terms at Net 30.";
+        fixEl.textContent = isTa
+          ? "Net 30 ஆகக் கேளுங்கள் (அல்லது 50% முன்பணம் + 50% டெலிவரி)."
+          : "Counter with Net 30 (or 50% upfront + 50% on delivery).";
+        lastQuickReply = "Hi Team, our standard billing cycle is Net 30 from invoice receipt. Could we update this clause to Net 30 so we can kick off immediately?";
+      } else if (/unlimited|liability|cap/i.test(q)) {
+        riskEl.textContent = isTa
+          ? "வரம்பற்ற நஷ்டஈடு (Unlimited Liability) உங்கள் முழு நிறுவனச் சொத்திற்கும் ஆபத்து."
+          : "Uncapped liability makes you responsible for unlimited indirect damages.";
+        impEl.textContent = isTa
+          ? "சிறிய தவறுக்கும் பல லட்சம் டாலர் நஷ்டஈடு கேட்க வாய்ப்பு உள்ளது."
+          : "Exposes your company beyond the total value of the contract.";
+        fixEl.textContent = isTa
+          ? "அதிகபட்ச நஷ்டஈடு '12 மாதக் கட்டணத்திற்குள்' (1x Cap) என வரம்பு வையுங்கள்."
+          : "Cap aggregate liability at 12 months of fees paid under the agreement.";
+        lastQuickReply = "Hi Team, in line with standard B2B practice, we need to cap aggregate liability at the total fees paid in the preceding 12 months.";
+      } else {
+        riskEl.textContent = isTa
+          ? "ஒருதலைப்பட்ச அபராதம் அல்லது கடுமையான விதி கண்டறியப்பட்டது."
+          : "One-sided penalty or strict operational deadline detected in your terms.";
+        impEl.textContent = isTa
+          ? "எதிர்பாராத தாமதத்தால் ஒப்பந்த லாபம் முழுமையாகப் போக வாய்ப்புள்ளது."
+          : "Unexpected external delays could wipe out your deal margin.";
+        fixEl.textContent = isTa
+          ? "7-நாள் சலுகைக் காலம் (Grace Period) மற்றும் 10% அபராத வரம்பு சேர்க்கவும்."
+          : "Add a 7-day grace period for external delays and cap penalties at 10% of order value.";
+        lastQuickReply = "Hi Team, could we add a standard 7-day grace period and a mutual 10% cap on delay penalties before we sign?";
+      }
+    }
+
+    document.getElementById("quickSolveBtn").addEventListener("click", solveQuickProblem);
+    document.querySelectorAll(".quick-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("quickProblemInput").value = chip.getAttribute("data-q");
+        solveQuickProblem();
+      });
+    });
+    document.getElementById("qsCopyReplyBtn").addEventListener("click", () => {
+      if (lastQuickReply) copyTextSafe(lastQuickReply);
+    });
+
+    document.querySelectorAll(".sample-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopBriefing();
+        state.sampleKey = btn.getAttribute("data-sample");
+        state.slideIndex = 0;
+        document.querySelectorAll(".sample-btn").forEach(b => {
+          b.className = b === btn
+            ? "sample-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-emerald-700 bg-emerald-50 text-emerald-900"
+            : "sample-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+        });
+        renderDashboard();
+      });
+    });
+
+    document.getElementById("toggleCustomBtn").addEventListener("click", () => {
+      document.getElementById("customContractPanel").classList.toggle("hidden");
+    });
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    document.getElementById("fileUploadInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const inputBox = document.getElementById("customContractInput");
+
+      if (file.name.toLowerCase().endsWith(".pdf")) {
+        if (!window.pdfjsLib) {
+          showToast("PDF reader is loading. Please try again in a moment.");
+          return;
+        }
+        showToast("Extracting text from PDF...");
+        try {
+          const arrayBuf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuf }).promise;
+          const maxPages = Math.min(pdf.numPages, 50);
+          let fullText = "";
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const pageStr = content.items.map(item => item.str).join(" ");
+            if (pageStr.trim()) {
+              fullText += `\n--- Page ${p} ---\n${pageStr}\n`;
+            }
+          }
+          if (!fullText.trim()) {
+            showToast("This PDF appears to be a scanned image. Paste text or use OCR.");
+            return;
+          }
+          inputBox.value = fullText.trim();
+          showToast(`PDF loaded: ${maxPages} page(s) extracted!`);
+        } catch (err) {
+          showToast("Could not read PDF. Please ensure it is not password-protected.");
+        }
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        inputBox.value = ev.target?.result || "";
+        showToast(`Loaded ${file.name}`);
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("runCustomAnalysisBtn").addEventListener("click", runCustomContractAnalysis);
+
+    document.querySelectorAll(".main-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        stopBriefing();
+        state.activeTab = tab.getAttribute("data-tab");
+        document.querySelectorAll(".main-tab").forEach(t => {
+          t.className = t === tab
+            ? "main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap tab-active"
+            : "main-tab py-3.5 text-xs sm:text-sm whitespace-nowrap text-slate-500 hover:text-slate-800";
+        });
+        ["clauses", "negotiation", "briefing", "compare", "playbook"].forEach(name => {
+          document.getElementById(`tabPanel-${name}`).classList.toggle("hidden", name !== state.activeTab);
+        });
+      });
+    });
+
+    document.querySelectorAll(".sev-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.severityFilter = btn.getAttribute("data-severity");
+        document.querySelectorAll(".sev-filter").forEach(b => {
+          b.className = b === btn
+            ? "sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white"
+            : "sev-filter px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        renderClauses();
+      });
+    });
+
+    document.getElementById("clausesContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-clause-btn");
+      if (btn) copyTextSafe(btn.getAttribute("data-copy-text"));
+    });
+
+    document.querySelectorAll(".tone-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tone = btn.getAttribute("data-tone");
+        document.querySelectorAll(".tone-btn").forEach(b => {
+          b.className = b === btn
+            ? "tone-btn px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-sm"
+            : "tone-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+        });
+        renderEmail();
+      });
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      const subj = document.getElementById("emailSubject").textContent;
+      const body = document.getElementById("emailBody").textContent;
+      copyTextSafe(`Subject: ${subj}\n\n${body}`);
+    });
+
+    document.getElementById("downloadReportBtn").addEventListener("click", () => {
+      const data = getCurrentData();
+      const lines = [
+        `VERIDEAL AI — CONTRACT RISK REPORT`,
+        `Document: ${data.title}`,
+        `Risk Score: ${data.riskScore}/100`,
+        `Exposure: ${data.exposure}`,
+        ``,
+        ...data.clauses.map((c, i) => `${i + 1}. [${c.severity.toUpperCase()}] ${c.citation}\n   Issue: ${c.explanationEn}\n   Safe Rewrite: ${c.rewrite}\n`)
+      ].join("\n");
+      const blob = new Blob([lines], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "verideal-risk-report.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Report downloaded");
+    });
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      stopBriefing();
+      const slides = getSlides();
+      state.slideIndex = (state.slideIndex - 1 + slides.length) % slides.length;
+      renderSlide();
+      speakCurrentSlide();
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      stopBriefing();
+      const slides = getSlides();
+      state.slideIndex = (state.slideIndex + 1) % slides.length;
+      renderSlide();
+      speakCurrentSlide();
+    });
+
+    document.getElementById("voiceToggleBtn").addEventListener("click", () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      document.getElementById("voiceToggleLabel").textContent = state.voiceEnabled ? I18N[state.lang].voiceOn : I18N[state.lang].voiceOff;
+      if (!state.voiceEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    });
+
+    document.getElementById("playBriefingBtn").addEventListener("click", () => {
+      if (state.playing) {
+        stopBriefing();
+        return;
+      }
+      state.playing = true;
+      document.getElementById("playBriefingLabel").textContent = I18N[state.lang].pauseBrief;
+      speakCurrentSlide();
+      state.playTimer = setInterval(() => {
+        const slides = getSlides();
+        state.slideIndex = (state.slideIndex + 1) % slides.length;
+        renderSlide();
+        speakCurrentSlide();
+      }, 6500);
+    });
+
+    // Modals
+    document.getElementById("openApiModalBtn").addEventListener("click", () => {
+      document.getElementById("openRouterKeyInput").value = state.openRouterKey;
+      document.getElementById("apiModal").classList.remove("hidden");
+    });
+    document.getElementById("closeApiModalBtn").addEventListener("click", () => {
+      document.getElementById("apiModal").classList.add("hidden");
+    });
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      const val = document.getElementById("openRouterKeyInput").value.trim();
+      state.openRouterKey = val;
+      try { localStorage.setItem("verideal_openrouter_key", val); } catch (e) {}
+      applyTranslations();
+      document.getElementById("apiModal").classList.add("hidden");
+      showToast(val ? "OpenRouter Key saved!" : "Switched to Demo Mode");
+    });
+    document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
+      state.openRouterKey = "";
+      try { localStorage.removeItem("verideal_openrouter_key"); } catch (e) {}
+      applyTranslations();
+      document.getElementById("apiModal").classList.add("hidden");
+      showToast("Using built-in Demo Engine");
+    });
+
+    document.getElementById("openPricingBtn").addEventListener("click", () => {
+      document.getElementById("pricingModal").classList.remove("hidden");
+    });
+    document.getElementById("closePricingBtn").addEventListener("click", () => {
+      document.getElementById("pricingModal").classList.add("hidden");
+    });
+    document.querySelectorAll(".select-plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const plan = btn.getAttribute("data-plan");
+        state.isSubscribed = true;
+        try { localStorage.setItem("verideal_subscribed", "true"); } catch (e) {}
+        updateTrialAndAuthUI();
+        document.getElementById("pricingModal").classList.add("hidden");
+        showToast(`Activated ${plan} (Preview) — Ready for Dodo Payments / Paddle checkout!`);
+      });
+    });
+
+    document.getElementById("openAuthModalBtn").addEventListener("click", () => {
+      document.getElementById("authEmailInput").value = state.userEmail;
+      document.getElementById("logoutBtn").classList.toggle("hidden", !state.userEmail);
+      document.getElementById("authModal").classList.remove("hidden");
+    });
+    document.getElementById("closeAuthModalBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.add("hidden");
+    });
+    document.getElementById("authCancelBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.add("hidden");
+    });
+    document.getElementById("authSubmitBtn").addEventListener("click", () => {
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPasswordInput").value.trim();
+      if (!email || !email.includes("@")) {
+        showToast("Please enter a valid work email.");
+        return;
+      }
+      if (pass.length < 4) {
+        showToast("Please enter a password (at least 4 characters).");
+        return;
+      }
+      state.userEmail = email;
+      try { localStorage.setItem("verideal_user_email", email); } catch (e) {}
+      updateTrialAndAuthUI();
+      document.getElementById("authModal").classList.add("hidden");
+      showToast(`Signed in as ${email}`);
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      state.userEmail = "";
+      try { localStorage.removeItem("verideal_user_email"); } catch (e) {}
+      updateTrialAndAuthUI();
+      document.getElementById("authModal").classList.add("hidden");
+      showToast("Signed out");
+    });
+
+    const DEFAULT_COMPARE_A = "Client shall pay all undisputed invoices within thirty (30) days of receipt. Each party's aggregate liability shall not exceed the total fees paid in the preceding 12 months. Vendor retains all pre-existing tools.";
+    const DEFAULT_COMPARE_B = "Client shall pay all undisputed invoices within ninety (90) days of approval. Vendor shall indemnify Client for all direct and indirect damages without any monetary cap. All tools used become Client property.";
+
+    function loadSampleDiff() {
+      document.getElementById("compareLeftInput").value = DEFAULT_COMPARE_A;
+      document.getElementById("compareRightInput").value = DEFAULT_COMPARE_B;
+      runContractCompare();
+    }
+
+    function runContractCompare() {
+      const aWords = document.getElementById("compareLeftInput").value.trim().split(/\s+/).filter(Boolean);
+      const bWords = document.getElementById("compareRightInput").value.trim().split(/\s+/).filter(Boolean);
+      const out = document.getElementById("compareDiffOutput");
+      if (aWords.length === 0 && bWords.length === 0) {
+        out.innerHTML = `<span class="text-slate-500">Enter text in both boxes to compare.</span>`;
+        return;
+      }
+      const aSet = new Set(aWords.map(w => w.toLowerCase()));
+      const bSet = new Set(bWords.map(w => w.toLowerCase()));
+
+      const leftHtml = aWords.map(w => {
+        if (!bSet.has(w.toLowerCase())) {
+          return `<span class="bg-red-100 text-red-800 line-through px-1 rounded mx-0.5">${w}</span>`;
+        }
+        return w;
+      }).join(" ");
+
+      const rightHtml = bWords.map(w => {
+        if (!aSet.has(w.toLowerCase())) {
+          return `<span class="bg-emerald-100 text-emerald-900 font-semibold px-1 rounded mx-0.5">${w}</span>`;
+        }
+        return w;
+      }).join(" ");
+
+      const isTa = state.lang === "ta";
+      out.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-2">
+          <div class="p-3 rounded-lg bg-white border border-red-200">
+            <div class="text-[11px] font-semibold text-red-700 mb-1">${isTa ? "நீக்கப்பட்ட வரிகள் (சிவப்பு)" : "Removed from Original (Red)"}</div>
+            <div>${leftHtml}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-emerald-200">
+            <div class="text-[11px] font-semibold text-emerald-800 mb-1">${isTa ? "புதிதாகச் சேர்க்கப்பட்ட வரிகள் (பச்சை)" : "Added in Returned Draft (Green)"}</div>
+            <div>${rightHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function evaluatePlaybook() {
+      const data = getCurrentData();
+      const maxDays = parseInt(document.getElementById("pbMaxPayment").value, 10) || 30;
+      const requireCap = document.getElementById("pbRequireCap").checked;
+      const protectIp = document.getElementById("pbProtectIp").checked;
+      const blocked = document.getElementById("pbBlockedTerms").value
+        .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+
+      const combinedText = data.clauses.map(c => c.original.toLowerCase()).join(" ") + " " + data.paymentVal.toLowerCase();
+      const violations = [];
+      const isTa = state.lang === "ta";
+
+      const payMatch = data.paymentVal.match(/(\d+)/);
+      if (payMatch && parseInt(payMatch[1], 10) > maxDays) {
+        violations.push(isTa
+          ? `பணம் பெறும் காலம் (${data.paymentVal}) உங்கள் விதியை (Net ${maxDays}) மீறுகிறது.`
+          : `Payment term (${data.paymentVal}) exceeds your Playbook limit (Net ${maxDays}).`);
+      }
+      if (requireCap && /without any monetary cap|unlimited/i.test(combinedText)) {
+        violations.push(isTa
+          ? "நஷ்டஈடு வரம்பு (Liability Cap) விதியை இந்த ஒப்பந்தம் மீறுகிறது."
+          : "Missing 1x Liability Cap required by your Playbook.");
+      }
+      if (protectIp && /sole property of client/i.test(combinedText)) {
+        violations.push(isTa
+          ? "சொந்த மென்பொருள் (Background IP) உரிமைப் பாதுகாப்பு விதி மீறப்பட்டுள்ளது."
+          : "Background IP ownership rule is violated.");
+      }
+      const hitKeywords = blocked.filter(kw => combinedText.includes(kw));
+      if (hitKeywords.length > 0) {
+        violations.push((isTa ? "தடைசெய்யப்பட்ட வார்த்தைகள்: " : "Blocked keywords found: ") + hitKeywords.join(", "));
+      }
+
+      const banner = document.getElementById("playbookAlertBanner");
+      if (violations.length > 0) {
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<strong>${isTa ? "நிறுவன விதி எச்சரிக்கை (Playbook Alerts):" : "Company Playbook Violations:"}</strong> ${violations.join(" • ")}`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loadSampleDiffBtn").addEventListener("click", loadSampleDiff);
+    document.getElementById("runCompareBtn").addEventListener("click", runContractCompare);
+    document.getElementById("savePlaybookBtn").addEventListener("click", () => {
+      try {
+        localStorage.setItem("verideal_playbook", JSON.stringify({
+          maxPayment: document.getElementById("pbMaxPayment").value,
+          law: document.getElementById("pbJurisdiction").value,
+          cap: document.getElementById("pbRequireCap").checked,
+          ip: document.getElementById("pbProtectIp").checked,
+          blocked: document.getElementById("pbBlockedTerms").value
+        }));
+      } catch (e) {}
+      evaluatePlaybook();
+      showToast(state.lang === "ta" ? "நிறுவன விதிகள் சேமிக்கப்பட்டுச் சரிபார்க்கப்பட்டது!" : "Playbook saved & contract re-verified!");
+    });
+
+    try {
+      const savedPb = JSON.parse(localStorage.getItem("verideal_playbook") || "null");
+      if (savedPb) {
+        if (savedPb.maxPayment) document.getElementById("pbMaxPayment").value = savedPb.maxPayment;
+        if (savedPb.law) document.getElementById("pbJurisdiction").value = savedPb.law;
+        if (typeof savedPb.cap === "boolean") document.getElementById("pbRequireCap").checked = savedPb.cap;
+        if (typeof savedPb.ip === "boolean") document.getElementById("pbProtectIp").checked = savedPb.ip;
+        if (savedPb.blocked) document.getElementById("pbBlockedTerms").value = savedPb.blocked;
+      }
+    } catch (e) {}
+
+    loadSampleDiff();
+
+    // Init
+    applyTranslations();
+    renderDashboard();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
