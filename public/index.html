@@ -1812,14 +1812,33 @@ pbKeywordsLabel: "தடைசெய்யப்பட்ட ஆபத்தா�
     document.getElementById("closePricingBtn").addEventListener("click", () => {
       document.getElementById("pricingModal").classList.add("hidden");
     });
+    const DODO_PRODUCTS = {
+      "Starter ($149/mo)": "pdt_0NtUP9OgEH5q7BZCssn0t",
+      "Pro Growth ($249/mo)": "pdt_0NtUPsUGPDJwtbOuxNvAF",
+      "Enterprise ($599/mo)": "pdt_0NtUQMYVeqcNEkm3QgSFv"
+    };
+
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("paid") === "true") {
+        state.isSubscribed = true;
+        localStorage.setItem("verideal_subscribed", "true");
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    } catch (e) {}
+
     document.querySelectorAll(".select-plan-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const plan = btn.getAttribute("data-plan");
-        state.isSubscribed = true;
-        try { localStorage.setItem("verideal_subscribed", "true"); } catch (e) {}
-        updateTrialAndAuthUI();
-        document.getElementById("pricingModal").classList.add("hidden");
-        showToast(`Activated ${plan} (Preview) — Ready for Dodo Payments / Paddle checkout!`);
+        const pdtId = DODO_PRODUCTS[plan];
+        if (pdtId) {
+          const redirectUrl = encodeURIComponent("https://verideal-ai.vercel.app/?paid=true");
+          const emailParam = state.userEmail ? `&email=${encodeURIComponent(state.userEmail)}` : "";
+          const checkoutUrl = `https://checkout.dodopayments.com/buy/${pdtId}?quantity=1&singlePage=true&redirect_url=${redirectUrl}${emailParam}`;
+          document.getElementById("pricingModal").classList.add("hidden");
+          showToast(`Opening secure Dodo Payments checkout for ${plan}...`);
+          window.open(checkoutUrl, "_blank", "noopener");
+        }
       });
     });
 
