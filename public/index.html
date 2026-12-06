@@ -438,9 +438,17 @@
       </div>
     </section>
 
-    <!-- Legal Safety Disclaimer -->
-    <footer class="text-center text-[11px] text-slate-400 pb-6">
-      VeriDeal AI provides automated contract risk intelligence and workflow assistance, not formal legal advice. Always consult qualified counsel for final execution.
+    <!-- Legal Safety Disclaimer & Dodo KYC Policy Links -->
+    <footer class="border-t border-slate-200 pt-5 pb-8 text-center space-y-2.5">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-600">
+        <button type="button" data-policy="terms" class="policy-btn hover:text-emerald-800 underline-offset-2 hover:underline">Terms of Service</button>
+        <button type="button" data-policy="privacy" class="policy-btn hover:text-emerald-800 underline-offset-2 hover:underline">Privacy Policy</button>
+        <button type="button" data-policy="refund" class="policy-btn hover:text-emerald-800 underline-offset-2 hover:underline">Refund &amp; Cancellation Policy</button>
+        <button type="button" data-policy="contact" class="policy-btn hover:text-emerald-800 underline-offset-2 hover:underline">Contact Support</button>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        VeriDeal AI provides automated contract risk intelligence and workflow assistance, not formal legal advice. Always consult qualified counsel for final execution.
+      </p>
     </footer>
   </main>
 
@@ -554,6 +562,19 @@
           <button type="button" data-plan="Enterprise ($599/mo)" class="select-plan-btn w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50 text-slate-800">Select Enterprise</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Legal & Compliance Policy Modal (For Dodo Payments KYC) -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="legalModalTitle" class="text-base font-semibold text-slate-900">Terms of Service</h3>
+        <button type="button" id="closeLegalModalBtn" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="legalModalBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2.5"></div>
     </div>
   </div>
 
@@ -1957,6 +1978,39 @@ pbKeywordsLabel: "தடைசெய்யப்பட்ட ஆபத்தா�
     } catch (e) {}
 
     loadSampleDiff();
+
+    const POLICY_DOCS = {
+      terms: {
+        title: "Terms of Service — VeriDeal AI",
+        body: "<p><strong>1. Service Scope:</strong> VeriDeal AI provides automated B2B contract risk analysis, clause benchmarking, and negotiation drafting software as a subscription service (SaaS). Outputs are informational workflow aids and do not constitute formal legal advice.</p><p><strong>2. Subscriptions:</strong> Plans ($149/mo Starter, $249/mo Pro, $599/mo Enterprise) are billed monthly via our Merchant of Record (Dodo Payments) and may be cancelled anytime before the next billing cycle.</p><p><strong>3. Acceptable Use:</strong> Users may not attempt to reverse-engineer, scrape, or abuse API endpoints.</p>"
+      },
+      privacy: {
+        title: "Privacy Policy — VeriDeal AI",
+        body: "<p><strong>1. Data Collection:</strong> We collect your account email, company playbook preferences, and contract text submitted for analysis.</p><p><strong>2. Security & Zero-Training:</strong> Uploaded documents are transmitted over HTTPS/TLS. Paid tier analyses route through zero-data-retention enterprise APIs and are never used to train public AI models.</p><p><strong>3. Data Deletion:</strong> You may request permanent deletion of your account and stored preferences at any time by contacting support.</p>"
+      },
+      refund: {
+        title: "Refund & Cancellation Policy — VeriDeal AI",
+        body: "<p><strong>1. Cancel Anytime:</strong> You can cancel your monthly subscription at any time from your billing portal; access continues until the end of your current billing period.</p><p><strong>2. 7-Day Refund Guarantee:</strong> If you experience a verified technical issue or are unsatisfied within 7 days of your initial subscription purchase, contact support with your order ID for a full refund.</p>"
+      },
+      contact: {
+        title: "Contact & Business Details — VeriDeal AI",
+        body: "<p><strong>Product:</strong> VeriDeal AI (B2B Contract & Export Risk SaaS)</p><p><strong>Website:</strong> https://verideal-ai.vercel.app</p><p><strong>Support Email:</strong> yuvarajselvakumar4@gmail.com</p><p><strong>Location:</strong> Tamil Nadu, India (Serving Global B2B Customers)</p>"
+      }
+    };
+
+    document.querySelectorAll(".policy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-policy");
+        const doc = POLICY_DOCS[key];
+        if (!doc) return;
+        document.getElementById("legalModalTitle").textContent = doc.title;
+        document.getElementById("legalModalBody").innerHTML = doc.body;
+        document.getElementById("legalModal").classList.remove("hidden");
+      });
+    });
+    document.getElementById("closeLegalModalBtn").addEventListener("click", () => {
+      document.getElementById("legalModal").classList.add("hidden");
+    });
 
     // Init
     applyTranslations();
